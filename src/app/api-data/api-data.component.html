@@ -1,0 +1,14 @@
+<section class="panel">
+  <h2>Live API Data</h2>
+  <p class="description">This view fetches sample posts from a public placeholder API using Angular's HttpClient.</p>
+
+  <div *ngIf="loading" class="status">Loading posts...</div>
+  <div *ngIf="error" class="status error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error" class="card-grid">
+    <article class="card" *ngFor="let post of posts">
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.body }}</p>
+    </article>
+  </div>
+</section>

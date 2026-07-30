@@ -1,0 +1,35 @@
+<section class="panel">
+  <h2>Feedback Form</h2>
+  <p class="description">Share your thoughts with a reactive form that validates each field before submission.</p>
+
+  <form [formGroup]="feedbackForm" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" formControlName="name" placeholder="Your name" />
+      <small *ngIf="submitted && f['name'].errors?.['required']">Name is required.</small>
+      <small *ngIf="submitted && f['name'].errors?.['minlength']">Name must be at least 2 characters.</small>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" formControlName="email" type="email" placeholder="you@example.com" />
+      <small *ngIf="submitted && f['email'].errors?.['required']">Email is required.</small>
+      <small *ngIf="submitted && f['email'].errors?.['email']">Please enter a valid email.</small>
+    </div>
+
+    <div class="field">
+      <label for="topic">Topic</label>
+      <input id="topic" formControlName="topic" placeholder="What is this about?" />
+      <small *ngIf="submitted && f['topic'].errors?.['required']">Please choose a topic.</small>
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" formControlName="message" rows="4" placeholder="Write your message here"></textarea>
+      <small *ngIf="submitted && f['message'].errors?.['required']">Message is required.</small>
+      <small *ngIf="submitted && f['message'].errors?.['minlength']">Message should be at least 10 characters.</small>
+    </div>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+</section>
