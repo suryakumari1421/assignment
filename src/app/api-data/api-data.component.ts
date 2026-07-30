@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { ApiService } from '../services/api.service';
+import { ApiService, Post } from '../services/api.service';
 
 @Component({
   selector: 'app-api-data',
   templateUrl: './api-data.component.html',
   standalone: false,
-  styleUrl: './api-data.component.css'
+  styleUrls: ['./api-data.component.css']
 })
 export class ApiDataComponent implements OnInit {
-  posts: any[] = [];
+  posts: Post[] = [];
   loading = true;
   error = '';
 
