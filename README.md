@@ -22,4 +22,7 @@ npm run build
 
 ## Deployment
 
-The production build is available in the dist folder and can be deployed to GitHub Pages, Netlify, or Vercel.
+used - Netlify
+
+https://preeminent-meringue-3a6755.netlify.app
+
